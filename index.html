@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cybersecurity in Web Systems</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      color: #38bdf8;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background: #38bdf8;
+      border: none;
+      border-radius: 5px;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0ea5e9;
+    }
+    .strength {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .weak { color: #ef4444; }
+    .medium { color: #facc15; }
+    .strong { color: #22c55e; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Secure Login Demo</h2>
+    <form id="loginForm">
+      <label for="username">Username:</label>
+      <input type="text" id="username" required>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" required>
+      <div id="strengthMessage" class="strength"></div>
+
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <script>
+    const passwordInput = document.getElementById("password");
+    const strengthMessage = document.getElementById("strengthMessage");
+
+    passwordInput.addEventListener("input", () => {
+      const value = passwordInput.value;
+      let strength = "Weak";
+      let className = "weak";
+
+      if (value.length >= 8 && /[A-Z]/.test(value) && /[0-9]/.test(value) && /[^A-Za-z0-9]/.test(value)) {
+        strength = "Strong";
+        className = "strong";
+      } else if (value.length >= 6 && (/[A-Z]/.test(value) || /[0-9]/.test(value))) {
+        strength = "Medium";
+        className = "medium";
+      }
+
+      strengthMessage.textContent = `Password Strength: ${strength}`;
+      strengthMessage.className = `strength ${className}`;
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Login request sent securely!");
+    });
+  </script>
+</body>
+</html>
